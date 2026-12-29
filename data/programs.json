@@ -1,0 +1,2857 @@
+[
+  {
+    "id": "savings-retro",
+    "name": "청년미래적금 추가 기여금 소급 신청",
+    "category": "금융",
+    "hidden": true,
+    "amount": "정부기여금 25%로 상향",
+    "timing": "1월 8일까지 신청",
+    "deadline": "2027-01-08T23:59:59+09:00",
+    "phase": "now",
+    "about": "이미 가입한 사람 중 비수도권 중소기업에 다니면 정부기여금을 더 받을 수 있어요. 신청하지 않으면 놓치기 쉬워요.",
+    "rules": [
+      {
+        "type": "extra",
+        "id": "savings",
+        "label": "가입",
+        "ok": "청년미래적금에 가입했어요",
+        "no": "이미 가입한 사람만 신청해요",
+        "otherwise": "fail"
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme"
+        ],
+        "ok": "중소기업에 다녀요",
+        "no": "중소기업 재직자가 대상이에요"
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "근무지",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "사는 곳이 아니라 일하는 곳이 비수도권이어야 해요"
+      }
+    ],
+    "more": "마감 시각과 제출 서류는 서민금융진흥원 공지에서 확인해 주세요. 상향된 기여금은 2027년 3월부터 지급할 예정이에요. 1월 14일까지는 점검 때문에 평일 오전 9시부터 저녁 7시까지만 사이트가 열려요.",
+    "steps": [
+      "서민금융진흥원 공지 확인",
+      "재직·근무지 증빙 준비"
+    ],
+    "source": "https://ylaccount.kinfa.or.kr/",
+    "sourceLabel": "청년미래적금 공지 보기"
+  },
+  {
+    "id": "future-savings",
+    "name": "청년미래적금",
+    "category": "금융",
+    "amount": "3년간 정부기여금 최대 108만 원",
+    "amounts": [
+      {
+        "when": {
+          "job": [
+            "sme"
+          ],
+          "area": [
+            "local"
+          ]
+        },
+        "text": "3년간 정부기여금 최대 450만 원"
+      },
+      {
+        "when": {
+          "job": [
+            "sme"
+          ]
+        },
+        "text": "3년간 정부기여금 최대 270만 원"
+      }
+    ],
+    "tiersTitle": "유형별 정부기여금",
+    "tiersUnit": "월 50만 원씩 3년",
+    "tiers": [
+      {
+        "name": "일반형",
+        "label": "6%",
+        "amount": "108만 원",
+        "when": {
+          "job": [
+            "seeker",
+            "fired",
+            "student",
+            "home",
+            "retired",
+            "mid",
+            "large",
+            "public",
+            "part",
+            "free",
+            "self",
+            "farm",
+            "soldier",
+            "leave"
+          ]
+        }
+      },
+      {
+        "name": "우대형",
+        "label": "15%",
+        "amount": "270만 원",
+        "when": {
+          "job": [
+            "sme"
+          ],
+          "area": [
+            "metro"
+          ]
+        }
+      },
+      {
+        "name": "지방 중소기업",
+        "label": "25%",
+        "amount": "450만 원",
+        "when": {
+          "job": [
+            "sme"
+          ],
+          "area": [
+            "local"
+          ]
+        }
+      }
+    ],
+    "timing": "3차 모집 1~3월 예정",
+    "phase": "soon",
+    "about": "매달 최대 50만 원을 3년 동안 넣으면 정부가 돈을 더해주는 적금이에요. 2027년부터 일반형은 소득을 보지 않아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 34,
+        "mil": 72
+      }
+    ],
+    "more": "최근 3년 안에 금융소득종합과세 대상이었다면 가입이 어려워요. 우대형과 지방 중소기업 유형은 재직 요건을 따로 심사해요. 모집 날짜는 아직 나오지 않았어요. 1월 14일까지는 점검 때문에 평일 오전 9시부터 저녁 7시까지만 사이트가 열려요.",
+    "steps": [
+      "모집 공고 확인",
+      "신분증 준비",
+      "군 복무 증빙 준비 (있으면)",
+      "재직증명서 준비 (중소기업)"
+    ],
+    "source": "https://ylaccount.kinfa.or.kr/",
+    "sourceLabel": "가입 안내 보기"
+  },
+  {
+    "id": "tomorrow-savings",
+    "name": "청년내일저축계좌",
+    "category": "금융",
+    "hidden": true,
+    "amount": "월 30만 원 · 3년간 1,080만 원",
+    "timing": "5월쯤 모집 예상",
+    "phase": "soon",
+    "about": "매달 10만 원 이상 저축하면 정부가 30만 원씩 더해줘요. 1년에 한 번, 짧게 모집해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 15,
+        "max": 39,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme",
+          "mid",
+          "large",
+          "part",
+          "free",
+          "self",
+          "farm"
+        ],
+        "ok": "일하는 청년이 대상이에요",
+        "ask": "알바라도 월 10만 원 이상 벌면 돼요",
+        "unknown": [
+          "public",
+          "leave",
+          "student",
+          "seeker",
+          "fired"
+        ],
+        "no": "일해서 버는 돈이 있어야 해요",
+        "askBy": {
+          "public": "공무원은 빠질 수 있어요",
+          "leave": "휴직 중 소득이 인정되는지 확인해 주세요"
+        }
+      },
+      {
+        "type": "choice",
+        "key": "household",
+        "label": "가구 소득",
+        "pass": [
+          "le50"
+        ],
+        "unknown": [
+          "unknown"
+        ],
+        "ok": "중위소득 50% 이하예요",
+        "ask": "중위소득 50% 이하인지 확인해 주세요",
+        "no": "중위소득 50% 이하만 대상이에요"
+      }
+    ],
+    "more": "2026년에는 5월 4일부터 20일까지 받았어요. 2027년 일정은 1분기에 공지할 예정이에요.",
+    "steps": [
+      "모집 일정 확인",
+      "근로·소득 증빙 준비",
+      "가구 소득인정액 모의계산"
+    ],
+    "source": "https://hope.welfareinfo.or.kr/main/main.do",
+    "sourceLabel": "자산형성포털 가기"
+  },
+  {
+    "id": "rent",
+    "name": "청년월세 지원",
+    "category": "주거",
+    "amount": "월 최대 20만 원 · 24개월",
+    "timing": "상반기 모집 예정",
+    "phase": "soon",
+    "about": "부모님과 따로 살면서 월세를 내는 무주택 청년에게 월세를 지원해요. 2027년부터 소득 기준이 넓어질 예정이에요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 34,
+        "mil": 36
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "rent"
+        ],
+        "ok": "월세로 살아요",
+        "no": "월세로 사는 무주택 청년이 대상이에요"
+      },
+      {
+        "type": "choice",
+        "key": "household",
+        "label": "가구 소득",
+        "pass": [
+          "le50",
+          "le100"
+        ],
+        "unknown": [
+          "unknown"
+        ],
+        "ok": "중위소득 100% 이하예요",
+        "ask": "내 가구가 중위소득 100% 이하인지 확인해 주세요",
+        "no": "중위소득 100% 이하가 대상이에요"
+      }
+    ],
+    "more": "부모님 가구의 소득과 재산도 함께 볼 수 있어요. 2026년에는 3월 30일부터 5월 29일까지 받았어요. 2027년 기준은 공고가 나와야 확정돼요.",
+    "steps": [
+      "모집 공고 확인",
+      "임대차계약서 준비",
+      "월세 이체 내역 준비",
+      "가족관계증명서 발급",
+      "통장 사본 준비"
+    ],
+    "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004661&wlfareInfoReldBztpCd=01",
+    "sourceLabel": "복지로 신청 페이지 가기"
+  },
+  {
+    "id": "guarantee",
+    "name": "전세보증료 지원",
+    "category": "주거",
+    "hidden": true,
+    "amount": "낸 보증료 최대 40만 원",
+    "timing": "예산이 남아 있을 때까지",
+    "phase": "now",
+    "about": "전세보증금 반환보증에 가입하고 낸 보증료를 돌려줘요. 가입만 하고 신청하지 않으면 못 받아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "jeonse"
+        ],
+        "unknown": [
+          "rent"
+        ],
+        "ok": "전세로 살아요",
+        "ask": "보증금 반환보증에 가입한 집이어야 해요",
+        "no": "무주택 임차인이 대상이에요"
+      },
+      {
+        "type": "choice",
+        "key": "income",
+        "label": "연 소득",
+        "pass": [
+          "none",
+          "u22",
+          "u35",
+          "u50"
+        ],
+        "ok": "5,000만 원 이하예요",
+        "no": "청년은 5,000만 원 이하가 대상이에요"
+      },
+      {
+        "type": "extra",
+        "id": "guarantee",
+        "label": "보증 가입",
+        "ok": "반환보증에 가입했어요",
+        "no": "HUG·HF·SGI 반환보증에 먼저 가입해야 해요",
+        "otherwise": "unknown"
+      }
+    ],
+    "more": "보증금 3억 원 이하여야 해요. 청년 나이 기준은 지역마다 다르고, 2026년 기준 안내예요.",
+    "steps": [
+      "보증서 준비",
+      "보증료 납부 내역 준비",
+      "임대차계약서 준비",
+      "소득 증빙 준비"
+    ],
+    "source": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/161300000103",
+    "sourceLabel": "정부24에서 신청하기"
+  },
+  {
+    "id": "job-allowance",
+    "name": "구직촉진수당",
+    "category": "일자리",
+    "amount": "월 65만 원 · 최대 6개월",
+    "timing": "상시 신청",
+    "phase": "now",
+    "about": "취업을 준비하는 동안 받는 수당이에요. 2027년 1월부터 60만 원에서 65만 원으로 올라요. 취업 경험이 없는 청년을 위한 첫취업지원제도도 새로 생겨요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 15,
+        "max": 34,
+        "mil": 36,
+        "over": "35세부터는 중위소득 60% 이하가 기준이에요",
+        "soft": true,
+        "limit": 69
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "학생이거나 소득이 있으면 조건을 따로 확인해요",
+        "no": "일자리를 찾는 사람이 대상이에요",
+        "unknown": [
+          "student",
+          "home",
+          "retired",
+          "part",
+          "free",
+          "self"
+        ],
+        "askBy": {
+          "home": "취업할 계획이 있으면 신청할 수 있어요",
+          "retired": "다시 일할 계획이 있으면 신청할 수 있어요"
+        }
+      },
+      {
+        "type": "choice",
+        "key": "household",
+        "label": "가구 소득",
+        "pass": [
+          "le50",
+          "le100"
+        ],
+        "unknown": [
+          "over100",
+          "unknown"
+        ],
+        "ok": "중위소득 120% 이하예요",
+        "ask": "중위소득 120% 이하인지 확인해 주세요"
+      }
+    ],
+    "more": "가구 재산은 5억 원 이하여야 해요. 새로 생기는 청년 첫취업지원제도의 세부 조건은 공고를 확인해 주세요.",
+    "steps": [
+      "고용24에서 구직 등록",
+      "국민취업지원제도 신청",
+      "고용센터 상담 받기"
+    ],
+    "source": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
+    "sourceLabel": "고용24에서 신청하기"
+  },
+  {
+    "id": "job-leap",
+    "name": "청년일자리도약장려금",
+    "category": "일자리",
+    "hidden": true,
+    "amount": "2년간 최대 480만 원",
+    "amounts": [
+      {
+        "when": {
+          "area": [
+            "local"
+          ]
+        },
+        "text": "2년간 최대 1,800만 원"
+      }
+    ],
+    "tiersTitle": "일하는 곳별 금액",
+    "tiersUnit": "2년 최대",
+    "tiers": [
+      {
+        "name": "수도권",
+        "label": "조건 충족 시",
+        "amount": "480만 원",
+        "when": {
+          "area": [
+            "metro"
+          ]
+        }
+      },
+      {
+        "name": "비수도권",
+        "label": "",
+        "amount": "1,800만 원",
+        "when": {
+          "area": [
+            "local"
+          ]
+        }
+      }
+    ],
+    "timing": "1월 말 시작 예정",
+    "phase": "soon",
+    "about": "정규직으로 들어가 오래 다니면 청년 본인도 돈을 받아요. 회사가 먼저 사업에 참여해야 해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 15,
+        "max": 34,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "ask": "2027년에 정규직으로 입사하고 회사가 참여해야 해요",
+        "no": "회사에 정규직으로 들어가야 받을 수 있어요",
+        "unknown": [
+          "seeker",
+          "fired",
+          "student",
+          "home",
+          "sme",
+          "mid",
+          "large",
+          "part"
+        ]
+      }
+    ],
+    "more": "금액은 사는 곳이 아니라 일하는 곳을 기준으로 정해요. 2026년에 입사했다면 기준과 금액이 달라요.",
+    "steps": [
+      "회사 참여 여부 물어보기",
+      "근로계약서 보관",
+      "6개월 근속 뒤 신청 확인"
+    ],
+    "source": "https://www.work24.go.kr/wk/k/h/1200/retrieveYngJumpIndivSptfndIntro.do",
+    "sourceLabel": "고용24 신청 페이지 가기"
+  },
+  {
+    "id": "learning-card",
+    "name": "국민내일배움카드",
+    "category": "일자리",
+    "amount": "5년간 교육비 300만 원",
+    "timing": "상시 신청",
+    "phase": "now",
+    "about": "자격증, 코딩, 외국어 같은 직업 교육비를 지원해요. 조건이 맞으면 500만 원까지 늘어나요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 15,
+        "max": 74,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired",
+          "home",
+          "sme",
+          "mid",
+          "part"
+        ],
+        "ok": "신청할 수 있어요",
+        "ask": "학년, 월급, 매출에 따라 제외될 수 있어요",
+        "unknown": [
+          "student",
+          "large",
+          "public",
+          "self",
+          "free",
+          "farm",
+          "leave",
+          "retired",
+          "soldier"
+        ],
+        "askBy": {
+          "public": "공무원은 제외되고 공공기관 직원은 확인이 필요해요",
+          "large": "월급 300만 원 이상인 45세 미만이면 제외돼요",
+          "soldier": "전역이 가까우면 신청할 수 있는지 확인해 주세요"
+        }
+      }
+    ],
+    "more": "과정마다 내가 내는 돈이 달라요. 공무원과 월급 300만 원 이상인 45세 미만 대기업 직원은 제외돼요.",
+    "steps": [
+      "고용24에서 카드 신청",
+      "듣고 싶은 과정 고르기"
+    ],
+    "source": "https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do",
+    "sourceLabel": "고용24에서 신청하기"
+  },
+  {
+    "id": "tax-sme",
+    "name": "중소기업 취업자 소득세 감면",
+    "category": "세금",
+    "hidden": true,
+    "amount": "소득세 90% · 연 최대 200만 원",
+    "timing": "회사에 상시 신청",
+    "phase": "now",
+    "about": "중소기업에 다니면 5년 동안 소득세를 90% 깎아줘요. 회사에 신청서를 내야 받을 수 있어서 놓치는 사람이 많아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 15,
+        "max": 34,
+        "mil": 72,
+        "over": "지금 나이가 아니라 입사한 날 나이로 확인해요",
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme"
+        ],
+        "ok": "중소기업에 다녀요",
+        "ask": "중소기업에 취업하면 신청해요",
+        "no": "중소기업 직원이 대상이에요",
+        "unknown": [
+          "seeker",
+          "fired",
+          "student",
+          "home",
+          "part",
+          "leave"
+        ],
+        "askBy": {
+          "part": "중소기업에서 일하는지, 일용직이 아닌지 확인해 주세요",
+          "leave": "다니는 회사가 중소기업인지 확인해 주세요"
+        }
+      }
+    ],
+    "more": "금융·보험, 병원 같은 일부 업종은 빠져요. 예전에 놓친 해가 있으면 세무서에 경정청구할 수 있는지 확인해 보세요.",
+    "steps": [
+      "회사에 감면 대상인지 물어보기",
+      "감면신청서 제출",
+      "병적증명서 준비 (군필)"
+    ],
+    "source": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239023",
+    "sourceLabel": "신청 방법 보기"
+  },
+  {
+    "id": "tax-rent",
+    "name": "월세 세액공제",
+    "category": "세금",
+    "hidden": true,
+    "amount": "낸 월세의 17% · 연 최대 170만 원",
+    "amounts": [
+      {
+        "when": {
+          "income": [
+            "u80"
+          ]
+        },
+        "text": "낸 월세의 15% · 연 최대 150만 원"
+      }
+    ],
+    "timing": "1월 연말정산",
+    "phase": "now",
+    "about": "1년 동안 낸 월세의 일부를 세금에서 빼줘요. 내가 낸 세금 안에서만 돌려받아요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme",
+          "mid",
+          "large",
+          "public",
+          "part"
+        ],
+        "ok": "월급을 받는 직장인이에요",
+        "ask": "2026년에 월급을 받은 적이 있는지 확인해 주세요",
+        "unknown": [
+          "leave",
+          "seeker",
+          "fired",
+          "student",
+          "home",
+          "retired",
+          "free",
+          "self",
+          "farm",
+          "soldier"
+        ]
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "rent"
+        ],
+        "ok": "월세로 살아요",
+        "no": "월세로 사는 무주택자가 대상이에요"
+      },
+      {
+        "type": "choice",
+        "key": "income",
+        "label": "연 소득",
+        "pass": [
+          "u22",
+          "u35",
+          "u50",
+          "u55",
+          "u80"
+        ],
+        "ok": "총급여 8,000만 원 이하예요",
+        "no": "세금을 낸 총급여 8,000만 원 이하 직장인이 대상이에요"
+      }
+    ],
+    "more": "무주택 세대주 같은 조건이 있고, 정부에서 지원받은 월세는 빼고 계산해요.",
+    "steps": [
+      "임대차계약서 사본 준비",
+      "월세 이체 내역 준비",
+      "주민등록등본 준비",
+      "회사에 제출"
+    ],
+    "source": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40613&cntntsId=239025",
+    "sourceLabel": "필요한 서류 보기"
+  },
+  {
+    "id": "eitc",
+    "name": "근로장려금",
+    "category": "세금",
+    "hidden": true,
+    "amount": "1년 최대 165만 원",
+    "timing": "3월 1일 ~ 15일 신청",
+    "phase": "soon",
+    "deadline": "2027-03-15T23:59:59+09:00",
+    "about": "일하지만 소득이 적으면 현금으로 받아요. 알바 소득도 돼요. 3월을 놓치면 5월에 신청할 수 있어요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "income",
+        "label": "연 소득",
+        "pass": [
+          "u22"
+        ],
+        "ok": "2,200만 원 미만이에요",
+        "no": "혼자 살면 일해서 번 돈이 있고 2,200만 원 미만이어야 해요"
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "가구 재산",
+        "pass": [],
+        "unknown": [
+          "rent",
+          "jeonse",
+          "own",
+          "parents"
+        ],
+        "ask": "가족 재산을 합쳐 2억 4,000만 원 미만이어야 해요"
+      }
+    ],
+    "more": "3월에는 월급·알바비만 있는 사람이 신청해요. 사업소득이 있으면 5월에 신청해요. 결혼했다면 소득 기준과 금액이 달라요. 부모님과 같이 살면 부모님 재산도 합쳐요.",
+    "steps": [
+      "홈택스에서 대상 조회",
+      "계좌번호 등록",
+      "3월 또는 5월에 신청"
+    ],
+    "source": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40397&cntntsId=238977",
+    "sourceLabel": "신청 방법 보기"
+  },
+  {
+    "id": "culture",
+    "name": "청년문화패스",
+    "category": "생활",
+    "amount": "1년에 10만 원",
+    "amounts": [
+      {
+        "when": {
+          "area": [
+            "local"
+          ]
+        },
+        "text": "1년에 15만 원"
+      }
+    ],
+    "timing": "2027년 공고 예정",
+    "phase": "soon",
+    "about": "공연, 전시, 영화, 책에 쓸 수 있어요. 2027년부터 19~34세로 넓어지고 체육도 추가될 예정이에요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 34,
+        "mil": 0
+      }
+    ],
+    "more": "신청 날짜는 아직 나오지 않았어요. 국비 기준 금액이에요.",
+    "steps": [
+      "신청 날짜 확인",
+      "본인 인증 후 발급"
+    ],
+    "source": "https://youthculturepass.or.kr/",
+    "sourceLabel": "패스 신청 페이지 가기"
+  },
+  {
+    "id": "transit",
+    "name": "모두의카드 (K-패스)",
+    "category": "생활",
+    "amount": "대중교통비 20% 환급",
+    "amounts": [
+      {
+        "when": {
+          "youth": [
+            "yes"
+          ]
+        },
+        "text": "대중교통비 30% 환급"
+      }
+    ],
+    "timing": "상시 신청",
+    "phase": "now",
+    "about": "한 달에 15번 이상 버스나 지하철을 타면 다음 달에 돌려받아요. 많이 타면 기준금액을 넘은 만큼 돌려받는 방식이 자동으로 적용돼요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 200,
+        "mil": 0
+      }
+    ],
+    "more": "19~34세는 30%, 35세부터는 20%예요. 카드를 만든 뒤 회원가입까지 해야 받을 수 있어요. 2027년 기준은 바뀔 수 있어요.",
+    "steps": [
+      "K-패스 카드 만들기",
+      "앱에서 회원가입하고 카드 등록"
+    ],
+    "source": "https://korea-pass.kr/join/join.do",
+    "sourceLabel": "회원가입하고 등록하기"
+  },
+  {
+    "id": "counsel",
+    "name": "심리상담 바우처",
+    "category": "건강",
+    "hidden": true,
+    "amount": "1대1 전문 상담 8번",
+    "timing": "주민센터에서 접수 확인",
+    "phase": "soon",
+    "about": "소득에 상관없이 전문 심리상담을 8번 받을 수 있어요. 소득에 따라 일부 비용을 내요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "증빙",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "의뢰서, 진단서, 건강검진 결과 중 하나가 필요해요"
+      }
+    ],
+    "more": "예산이 끝나면 일찍 마감돼요. 대학생은 학교 상담센터에서 의뢰서를 받을 수 있어요.",
+    "steps": [
+      "의뢰서나 진단서 받기",
+      "주민센터나 복지로에서 신청"
+    ],
+    "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005567",
+    "sourceLabel": "복지로 신청 페이지 가기"
+  },
+  {
+    "id": "marriage",
+    "name": "혼인지원금",
+    "category": "결혼·육아",
+    "amount": "1인 50만 원 · 부부 100만 원",
+    "timing": "하반기 지급 예정",
+    "phase": "soon",
+    "about": "2027년 1월 1일 이후 혼인신고를 하면 나이와 소득에 상관없이 받아요.",
+    "rules": [
+      {
+        "type": "extra",
+        "id": "marriage",
+        "label": "혼인신고",
+        "ok": "2027년에 혼인신고할 예정이에요",
+        "no": "2027년 1월 1일 이후 혼인신고한 부부가 대상이에요",
+        "otherwise": "fail"
+      }
+    ],
+    "more": "신청 방법은 정부 안내가 나오면 다시 확인해 주세요. 2026년에 신고하면 세금을 깎아주는 제도가 따로 적용돼요.",
+    "steps": [
+      "2027년에 혼인신고",
+      "신청 안내 확인"
+    ],
+    "source": "https://plus.gov.kr/portal/benefitV2/",
+    "sourceLabel": "정부24 혜택알리미 켜기"
+  },
+  {
+    "id": "chance-fund",
+    "name": "청년기회자금",
+    "category": "금융",
+    "loan": true,
+    "amount": "최대 2,000만 원 대출",
+    "timing": "2027년 출시 예정",
+    "phase": "soon",
+    "about": "취업이나 창업을 준비하는 청년에게 돈을 빌려줘요. 지원금이 아니라 갚아야 하는 돈이에요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 34,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "no": "취업 전인 청년이 대상이고 재학·휴학생은 빠져요"
+      },
+      {
+        "type": "choice",
+        "key": "income",
+        "label": "연 소득",
+        "pass": [
+          "none",
+          "u22",
+          "u35"
+        ],
+        "ok": "3,500만 원 이하예요",
+        "no": "3,500만 원 이하가 대상이에요"
+      }
+    ],
+    "more": "금리는 최대 연 4%로 알려졌고 보증료가 따로 붙어요. 아직 잠정 내용이에요.",
+    "steps": [
+      "출시 공고 확인",
+      "꼭 필요한 금액인지 따져보기"
+    ],
+    "source": "https://www.fsc.go.kr",
+    "sourceLabel": "금융위원회 가기"
+  },
+  {
+    "id": "checkup",
+    "name": "국가건강검진",
+    "category": "건강",
+    "amount": "일반검진 무료",
+    "timing": "1월 1일 ~ 12월 31일",
+    "phase": "now",
+    "about": "2년에 한 번 받는 무료 검진이에요. 2027년은 홀수년도에 태어난 사람 차례예요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 20,
+        "max": 200,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "출생연도",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "홀수년도에 태어났거나 비사무직 직장인이면 올해 받아요"
+      }
+    ],
+    "more": "연말에는 예약이 몰려요. 20~34세는 2년마다 우울증 검사도 함께 받을 수 있어요.",
+    "steps": [
+      "건강보험공단에서 대상 조회",
+      "검진 병원 예약"
+    ],
+    "source": "https://www.nhis.or.kr/nhis/healthin/retrieveHealthinCheckUpTargetPerson.do",
+    "sourceLabel": "내가 대상인지 조회하기",
+    "hidden": true
+  },
+  {
+    "id": "cancer",
+    "name": "국가암검진",
+    "category": "건강",
+    "amount": "무료 또는 검진비의 10%",
+    "timing": "1월 1일 ~ 12월 31일",
+    "phase": "now",
+    "about": "여성은 20세부터 자궁경부암, 40세부터는 위암과 유방암 검진을 2년마다 받아요. 대장암은 50세부터 매년 받아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 20,
+        "max": 200,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "검진 차례",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "나이, 성별, 출생연도에 따라 받는 검진이 달라요"
+      }
+    ],
+    "more": "2년 주기 검진은 2027년에 홀수년도 출생자 차례예요. 위암과 유방암은 검진비의 10%를 낼 수 있어요.",
+    "steps": [
+      "건강보험공단에서 대상 조회",
+      "검진 병원 예약"
+    ],
+    "source": "https://www.nhis.or.kr/nhis/healthin/retrieveHealthinCheckUpTargetPerson.do",
+    "sourceLabel": "내가 대상인지 조회하기"
+  },
+  {
+    "id": "cap-refund",
+    "name": "병원비 환급 (본인부담상한제)",
+    "category": "건강",
+    "amount": "기준을 넘은 병원비 환급",
+    "timing": "상시 조회",
+    "phase": "now",
+    "about": "1년 동안 낸 건강보험 병원비가 내 기준을 넘으면 넘은 만큼 돌려받아요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "병원비",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "1년 병원비가 소득별 기준을 넘었는지 조회해 보세요"
+      }
+    ],
+    "more": "2026년 진료비 기준은 소득에 따라 90만 원부터 843만 원까지예요. 이 진료비는 2027년 8월 말쯤 안내해요. 비급여는 빼고 계산해요.",
+    "steps": [
+      "건강보험공단에서 환급금 조회",
+      "환급 계좌 등록"
+    ],
+    "source": "https://www.nhis.or.kr/nhis/minwon/retrieveHwangub.do",
+    "sourceLabel": "환급금 조회하고 신청하기",
+    "hidden": true
+  },
+  {
+    "id": "disaster-medical",
+    "name": "재난적의료비 지원",
+    "category": "건강",
+    "amount": "최대 5,000만 원",
+    "timing": "퇴원하고 180일 안에 신청",
+    "phase": "now",
+    "about": "소득에 비해 병원비가 너무 많이 나왔을 때 일부를 지원해요. 비급여도 포함될 수 있어요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "household",
+        "label": "가구 소득",
+        "pass": [
+          "le50",
+          "le100"
+        ],
+        "unknown": [
+          "over100",
+          "unknown"
+        ],
+        "ok": "중위소득 100% 이하예요",
+        "ask": "소득이 넘어도 심사로 받을 수 있는지 물어보세요"
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "병원비",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "소득에 비해 병원비가 많이 나왔을 때만 받아요"
+      }
+    ],
+    "more": "재산 기준이 있고, 실손보험으로 받은 돈은 빼고 계산할 수 있어요. 건강보험공단 지사에 직접 신청해요.",
+    "steps": [
+      "공단 1577-1000에 상담",
+      "진단서와 영수증 준비",
+      "공단 지사에 신청"
+    ],
+    "source": "https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?mode=view&articleNo=10946938",
+    "sourceLabel": "서류와 신청 방법 보기",
+    "hidden": true
+  },
+  {
+    "id": "fertility",
+    "name": "임신 사전건강관리 검사비",
+    "category": "건강",
+    "amount": "여성 13만 원 · 남성 5만 원",
+    "timing": "보건소 예산이 있을 때까지",
+    "phase": "now",
+    "about": "결혼하지 않아도 가임력 검사비를 지원받아요. 검사하기 전에 먼저 신청해야 해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 20,
+        "max": 49,
+        "mil": 0
+      }
+    ],
+    "more": "29세 이하, 30~34세, 35~49세에 한 번씩 모두 3번까지 받을 수 있어요. 지역 예산이 떨어지면 일찍 끝나요.",
+    "steps": [
+      "보건소에 접수 가능한지 확인",
+      "신청하고 검사의뢰서 받기",
+      "검사 뒤 비용 청구"
+    ],
+    "source": "https://www.e-health.go.kr/gh/caSrvcGud/selectMdclSupGudInfo.do?heBiz=PG00003&menuId=200097",
+    "sourceLabel": "e보건소에서 신청하기",
+    "hidden": true
+  },
+  {
+    "id": "parent-pay",
+    "name": "부모급여",
+    "category": "결혼·육아",
+    "amount": "월 100만 원 (0세)",
+    "timing": "출생 60일 안에 신청",
+    "phase": "now",
+    "about": "0세는 월 100만 원, 1세는 월 50만 원을 받아요. 2026년에 태어난 아이는 지금 제도 그대로예요.",
+    "rules": [
+      {
+        "type": "extra",
+        "id": "baby",
+        "label": "아이",
+        "ok": "0~1세 아이가 있어요",
+        "no": "0~1세 아이가 있으면 받아요",
+        "otherwise": "fail"
+      }
+    ],
+    "more": "어린이집에 다니면 보육료를 뺀 금액을 받아요. 60일이 지나면 지난달 몫을 못 받을 수 있어요.",
+    "steps": [
+      "행복출산 원스톱으로 신청",
+      "받을 계좌 확인"
+    ],
+    "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004657&wlfareInfoReldBztpCd=01",
+    "sourceLabel": "복지로에서 신청하기"
+  },
+  {
+    "id": "child-pay",
+    "name": "아동수당",
+    "category": "결혼·육아",
+    "amount": "월 10만 원부터",
+    "timing": "상시 신청",
+    "phase": "now",
+    "about": "2027년부터 10세 미만까지 넓어져요. 예전에 끊겼다면 다시 받을 수 있는지 확인해 보세요.",
+    "rules": [
+      {
+        "type": "extra",
+        "id": "kid",
+        "label": "아이",
+        "ok": "10세 미만 아이가 있어요",
+        "no": "10세 미만 아이가 있으면 받아요",
+        "otherwise": "fail"
+      }
+    ],
+    "more": "비수도권과 인구감소지역은 조금 더 받아요.",
+    "steps": [
+      "복지로나 주민센터에서 신청 상태 확인"
+    ],
+    "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001171&wlfareInfoReldBztpCd=01",
+    "sourceLabel": "복지로에서 신청하기",
+    "hidden": true
+  },
+  {
+    "id": "baby-welcome",
+    "name": "아이맞이지원금",
+    "category": "결혼·육아",
+    "amount": "첫째 1,000만 원부터",
+    "timing": "2027년 7월 이후 지급 예정",
+    "phase": "soon",
+    "about": "첫만남이용권과 부모급여를 합친 새 지원금이에요. 1~6월에 태어난 아이도 나중에 정산해 줄 예정이에요.",
+    "rules": [
+      {
+        "type": "extra",
+        "id": "birth",
+        "label": "출산",
+        "ok": "2027년에 아이가 태어날 예정이에요",
+        "no": "2027년에 태어나는 아이가 대상이에요",
+        "otherwise": "fail"
+      }
+    ],
+    "more": "둘째는 1,200만 원, 셋째부터는 1,500만 원이고 우대지역은 500만 원을 더 줘요. 적용 날짜와 방법은 최종 안내를 확인해 주세요. 그전까지는 지금 제도로 먼저 신청하세요.",
+    "steps": [
+      "출생신고할 때 행복출산 신청",
+      "하반기 지급 안내 확인"
+    ],
+    "source": "https://plus.gov.kr/portal/benefitV2/",
+    "sourceLabel": "정부24 혜택알리미 켜기"
+  },
+  {
+    "id": "seoul-allowance",
+    "name": "서울 청년수당",
+    "category": "일자리",
+    "amount": "월 50만 원 · 최대 6개월",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "취업을 준비하는 서울 청년에게 활동비를 지원해요. 2026년에는 3월에 일주일만 받았어요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 34,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "졸업했거나 졸업 예정이어야 할 수 있어요",
+        "no": "미취업 청년이 대상이에요",
+        "unknown": [
+          "student",
+          "part",
+          "home"
+        ],
+        "askBy": {
+          "part": "단기 근로자도 되는지 공고를 확인해 주세요",
+          "home": "취업을 준비 중이면 신청할 수 있어요"
+        }
+      },
+      {
+        "type": "choice",
+        "key": "household",
+        "label": "가구 소득",
+        "pass": [
+          "le50",
+          "le100"
+        ],
+        "unknown": [
+          "over100",
+          "unknown"
+        ],
+        "ok": "중위소득 150% 이하예요",
+        "ask": "중위소득 150% 이하인지 확인해 주세요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youth.seoul.go.kr/youthConts.do?key=2310100061&sc_bbsCtgrySn=2310200011&sc_pbancSeCd=012",
+    "sourceLabel": "청년수당 신청 페이지 가기",
+    "region": "seoul"
+  },
+  {
+    "id": "gg-basic",
+    "name": "경기 청년기본소득",
+    "category": "생활",
+    "amount": "분기 25만 원 · 연 100만 원",
+    "timing": "분기마다 신청",
+    "phase": "soon",
+    "about": "경기도에 사는 만 24세에게 지역화폐로 줘요. 소득은 보지 않아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 24,
+        "max": 24,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "거주 기간",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "경기도에 3년 이상 이어서 살았거나 모두 합쳐 10년 이상 살아야 해요"
+      }
+    ],
+    "more": "2027년에는 성남시를 뺀 시·군에서 받을 수 있어요. 분기마다 신청 기간을 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://apply.jobaba.net/special/gibon/main.do",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "gyeonggi",
+    "hidden": true
+  },
+  {
+    "id": "ic-dream",
+    "name": "인천 드림체크카드",
+    "category": "일자리",
+    "amount": "월 50만 원 · 최대 6개월",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "취업을 준비하는 인천 청년에게 활동비를 지원해요. 360명을 뽑을 계획이에요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "졸업했거나 졸업 예정이어야 할 수 있어요",
+        "no": "미취업 청년이 대상이에요",
+        "unknown": [
+          "student",
+          "part",
+          "home"
+        ],
+        "askBy": {
+          "part": "단기 근로자도 되는지 공고를 확인해 주세요",
+          "home": "취업을 준비 중이면 신청할 수 있어요"
+        }
+      }
+    ],
+    "more": "2027년 계획 기준이에요. 신청 날짜는 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youth.incheon.go.kr/job/dream.jsp",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "incheon"
+  },
+  {
+    "id": "ic-rent",
+    "name": "인천 청년월세",
+    "category": "주거",
+    "amount": "월 최대 20만 원 · 24회",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "부모님과 따로 사는 무주택 청년에게 월세를 지원해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "rent"
+        ],
+        "ok": "월세로 살아요",
+        "no": "월세로 사는 무주택 청년이 대상이에요"
+      }
+    ],
+    "more": "2027년 계획 기준이에요. 신청 날짜는 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youth.incheon.go.kr/dwelling/monthly.jsp",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "incheon"
+  },
+  {
+    "id": "ic-save",
+    "name": "인천 드림For청년통장",
+    "category": "금융",
+    "amount": "3년간 360만 원 지원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "매달 10만 원을 3년 저축하면 인천시가 같은 금액을 더해줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme",
+          "mid",
+          "large",
+          "part",
+          "free",
+          "self",
+          "farm"
+        ],
+        "ok": "일하는 청년이 대상이에요",
+        "no": "일하는 청년이 대상이에요",
+        "unknown": [
+          "public",
+          "leave"
+        ],
+        "ask": "공고에서 신청할 수 있는지 확인해 주세요"
+      }
+    ],
+    "more": "2027년 계획 기준이에요. 신청 날짜는 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youth.incheon.go.kr/financial/dreamfor.jsp",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "incheon"
+  },
+  {
+    "id": "ic-exam",
+    "name": "인천 시험 응시료",
+    "category": "생활",
+    "amount": "연 최대 10만 원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "어학시험과 자격증 응시료를 1년에 한 번 지원해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "졸업했거나 졸업 예정이어야 할 수 있어요",
+        "no": "미취업 청년이 대상이에요",
+        "unknown": [
+          "student",
+          "part",
+          "home"
+        ],
+        "askBy": {
+          "part": "단기 근로자도 되는지 공고를 확인해 주세요",
+          "home": "취업을 준비 중이면 신청할 수 있어요"
+        }
+      }
+    ],
+    "more": "2027년 계획 기준이에요. 신청 날짜는 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youth.incheon.go.kr/job/certificate.jsp",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "incheon",
+    "hidden": true
+  },
+  {
+    "id": "bs-didim",
+    "name": "부산 디딤돌카드+",
+    "category": "일자리",
+    "amount": "월 30만 원 · 최대 6개월",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "취업을 준비하는 부산 청년에게 활동비를 지원해요. 2026년에는 3월 9일부터 27일까지 받았어요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "no": "미취업 청년이 대상이고 재학생은 빠져요",
+        "unknown": [
+          "home"
+        ],
+        "ask": "취업을 준비 중이면 신청할 수 있어요"
+      },
+      {
+        "type": "choice",
+        "key": "household",
+        "label": "가구 소득",
+        "pass": [
+          "le50",
+          "le100"
+        ],
+        "unknown": [
+          "over100",
+          "unknown"
+        ],
+        "ok": "소득 기준에 들어갈 가능성이 높아요",
+        "ask": "공고의 소득 기준을 확인해 주세요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youthdidimdol.kr/",
+    "sourceLabel": "디딤돌카드 신청 페이지 가기",
+    "region": "busan"
+  },
+  {
+    "id": "dg-start",
+    "name": "대구 청년사회진입활동지원",
+    "category": "일자리",
+    "amount": "수료하면 청년응원카드",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "1대1 상담과 프로그램을 마친 미취업 청년에게 응원카드를 줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "졸업했거나 졸업 예정이어야 할 수 있어요",
+        "no": "미취업 청년이 대상이에요",
+        "unknown": [
+          "student",
+          "part",
+          "home"
+        ],
+        "askBy": {
+          "part": "단기 근로자도 되는지 공고를 확인해 주세요",
+          "home": "취업을 준비 중이면 신청할 수 있어요"
+        }
+      }
+    ],
+    "more": "2026년에는 10월에 마감했어요. 2027년 금액과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youthdream.daegu.go.kr/support/introduce/02",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "daegu"
+  },
+  {
+    "id": "gj-13",
+    "name": "광주 청년 13통장",
+    "category": "금융",
+    "amount": "10개월에 100만 원 지원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "일하는 청년이 매달 10만 원씩 10개월을 모으면 100만 원을 더해줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme",
+          "mid",
+          "large",
+          "part",
+          "free",
+          "self",
+          "farm"
+        ],
+        "ok": "일하는 청년이 대상이에요",
+        "no": "일하는 청년이 대상이에요",
+        "unknown": [
+          "public",
+          "leave"
+        ],
+        "ask": "공고에서 신청할 수 있는지 확인해 주세요"
+      }
+    ],
+    "more": "지난 모집은 1월 18일에 끝났어요. 이번 모집 날짜와 대상 지역은 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youth.jeonnam-gwangju.go.kr/www/50?mapngColumn=policy_id&policyId=1032&url=%2Fwww%2Fpolicy%2FgjYgPolicyView",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "gwangju"
+  },
+  {
+    "id": "jn-culture",
+    "name": "전남 청년 문화복지카드",
+    "category": "생활",
+    "amount": "연 25만 원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "공연, 책, 학원, 운동에 쓸 수 있는 카드예요. 소득은 보지 않아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 28,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "사는 곳",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "전남 22개 시·군에 2년 이상 살아야 하고 광주는 빠져요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youth.jeonnam-gwangju.go.kr/www/50?mapngColumn=policy_id&policyId=1409&url=%2Fwww%2Fpolicy%2FgjYgPolicyView",
+    "sourceLabel": "신청 방법 보기",
+    "region": "gwangju",
+    "hidden": true
+  },
+  {
+    "id": "dj-save",
+    "name": "대전 미래두배 청년통장",
+    "category": "금융",
+    "amount": "2년간 360만 원 지원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "매달 15만 원을 2년 저축하면 대전시가 같은 금액을 더해줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme",
+          "mid",
+          "large",
+          "part",
+          "free",
+          "self",
+          "farm"
+        ],
+        "ok": "일하는 청년이 대상이에요",
+        "no": "일하는 청년이 대상이에요",
+        "unknown": [
+          "public",
+          "leave"
+        ],
+        "ask": "공고에서 신청할 수 있는지 확인해 주세요"
+      },
+      {
+        "type": "choice",
+        "key": "household",
+        "label": "가구 소득",
+        "pass": [
+          "le50",
+          "le100"
+        ],
+        "unknown": [
+          "over100",
+          "unknown"
+        ],
+        "ok": "중위소득 120% 이하예요",
+        "ask": "중위소득 120% 이하인지 확인해 주세요"
+      }
+    ],
+    "more": "2026년에는 9월 28일부터 받았어요. 2027년 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://www.daejeonyouthportal.kr/content/CT_000000000067/cntPage.do?commonMenuNo=36_281",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "daejeon"
+  },
+  {
+    "id": "dj-rent",
+    "name": "대전 청년월세",
+    "category": "주거",
+    "amount": "월 최대 20만 원 · 12개월",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "무주택 청년에게 1년 동안 월세를 지원해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "rent"
+        ],
+        "ok": "월세로 살아요",
+        "no": "월세로 사는 무주택 청년이 대상이에요"
+      },
+      {
+        "type": "choice",
+        "key": "household",
+        "label": "가구 소득",
+        "pass": [
+          "le50",
+          "le100"
+        ],
+        "unknown": [
+          "over100",
+          "unknown"
+        ],
+        "ok": "중위소득 120% 이하예요",
+        "ask": "중위소득 120% 이하인지 확인해 주세요"
+      }
+    ],
+    "more": "보증금 1억 원, 월세 60만 원 이하인 집이 대상이에요. 2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://www.daejeonyouthportal.kr/content/CT_000000000061/cntPage.do?commonMenuNo=79_80&dpmSectionFst=2&dpmSectionScd=9",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "daejeon"
+  },
+  {
+    "id": "us-home",
+    "name": "울산 청년가구 주거비",
+    "category": "주거",
+    "amount": "월세 월 최대 15만 원 · 4년",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "혼자 사는 청년 세대주에게 월세와 보증금 이자를 지원해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "rent"
+        ],
+        "ok": "월세로 살아요",
+        "no": "월세로 사는 무주택 청년이 대상이에요"
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "세대",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "결혼하지 않은 세대주여야 해요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://www.ulsan.go.kr/s/house/contents.ulsan?mId=001002004000000000",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "ulsan"
+  },
+  {
+    "id": "sj-job",
+    "name": "세종 청년 구직활동비",
+    "category": "일자리",
+    "amount": "월 50만 원 · 최대 6개월",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "취업을 준비하는 세종 청년에게 활동비를 지원해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "졸업했거나 졸업 예정이어야 할 수 있어요",
+        "no": "미취업 청년이 대상이에요",
+        "unknown": [
+          "student",
+          "part",
+          "home"
+        ],
+        "askBy": {
+          "part": "단기 근로자도 되는지 공고를 확인해 주세요",
+          "home": "취업을 준비 중이면 신청할 수 있어요"
+        }
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://www.jobaram.com/employ_service",
+    "sourceLabel": "잡아람 공고 보기",
+    "region": "sejong"
+  },
+  {
+    "id": "gw-coupon",
+    "name": "강원 청년 취업준비 쿠폰",
+    "category": "일자리",
+    "amount": "월 50만 원 · 6개월",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "취업 준비에 쓰는 포인트를 줘요. 취업해서 3개월 다니면 50만 원을 더 줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "졸업했거나 졸업 예정이어야 할 수 있어요",
+        "no": "미취업 청년이 대상이에요",
+        "unknown": [
+          "student",
+          "part",
+          "home"
+        ],
+        "askBy": {
+          "part": "단기 근로자도 되는지 공고를 확인해 주세요",
+          "home": "취업을 준비 중이면 신청할 수 있어요"
+        }
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://job.gwd.go.kr/gwjob/support_policy/support_apply/appy_youth_extrapay/youth_info",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "gangwon"
+  },
+  {
+    "id": "cb-interview",
+    "name": "청주 청년 면접비",
+    "category": "일자리",
+    "amount": "면접비 지원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "면접을 본 구직 청년에게 비용을 지원해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "졸업했거나 졸업 예정이어야 할 수 있어요",
+        "no": "미취업 청년이 대상이에요",
+        "unknown": [
+          "student",
+          "part",
+          "home"
+        ],
+        "askBy": {
+          "part": "단기 근로자도 되는지 공고를 확인해 주세요",
+          "home": "취업을 준비 중이면 신청할 수 있어요"
+        }
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "사는 곳",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "청주에 살아야 해요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://www.youthcenter.go.kr",
+    "sourceLabel": "온통청년에서 찾기",
+    "region": "chungbuk"
+  },
+  {
+    "id": "cn-interest",
+    "name": "충남 전세 이자 지원",
+    "category": "주거",
+    "amount": "낸 이자의 30~50%",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "주택도시기금 전세대출을 쓰는 무주택 청년에게 이자를 돌려줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "jeonse"
+        ],
+        "unknown": [
+          "rent"
+        ],
+        "ok": "전세로 살아요",
+        "ask": "보증금 대출이 있는지 확인해 주세요",
+        "no": "전세대출을 쓰는 청년이 대상이에요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://www.gov.kr/search?collectionCd=rcv&srhQuery=%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EC%B2%AD%EB%85%84%20%EC%A3%BC%ED%83%9D%EC%9E%84%EC%B0%A8%EB%B3%B4%EC%A6%9D%EA%B8%88%20%EC%9D%B4%EC%9E%90",
+    "sourceLabel": "정부24에서 공고 보기",
+    "region": "chungnam",
+    "hidden": true
+  },
+  {
+    "id": "jb-settle",
+    "name": "전북청년 지역정착 지원",
+    "category": "일자리",
+    "amount": "월 30만 원 · 최대 12개월",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "중소기업, 농업, 어업, 임업에서 일하는 청년에게 줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme",
+          "farm"
+        ],
+        "ok": "지원하는 일을 하고 있어요",
+        "ask": "농업·어업·임업이나 연구소기업이면 돼요",
+        "no": "일하는 청년이 대상이에요",
+        "unknown": [
+          "mid",
+          "part",
+          "free",
+          "self"
+        ]
+      }
+    ],
+    "more": "2026년에는 3월에 마감했어요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://ttd.ezwel.com/",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "jeonbuk"
+  },
+  {
+    "id": "jb-save",
+    "name": "전북청년 함께 두배적금",
+    "category": "금융",
+    "amount": "낸 만큼 한 번 더 적립",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "2년 동안 저축하면 같은 금액을 더해줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme",
+          "mid",
+          "large",
+          "part",
+          "free",
+          "self",
+          "farm"
+        ],
+        "ok": "일하는 청년이 대상이에요",
+        "no": "일하는 청년이 대상이에요",
+        "unknown": [
+          "public",
+          "leave"
+        ],
+        "ask": "공고에서 신청할 수 있는지 확인해 주세요"
+      }
+    ],
+    "more": "2026년에는 3월에 마감했어요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://double.jb2030.or.kr/",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "jeonbuk"
+  },
+  {
+    "id": "gb-card",
+    "name": "경북 청년 행복카드",
+    "category": "생활",
+    "amount": "연 100만 원 포인트",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "경북에서 일하는 청년에게 복지 포인트를 줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme"
+        ],
+        "ok": "중소기업에 다녀요",
+        "ask": "회사 규모와 월급 기준을 확인해 주세요",
+        "no": "회사에 다니는 청년이 대상이에요",
+        "unknown": [
+          "mid",
+          "part"
+        ]
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://gbwork.kr/business/view/115",
+    "sourceLabel": "신청 페이지 가기",
+    "region": "gyeongbuk"
+  },
+  {
+    "id": "gn-suit",
+    "name": "경남 면접정장 대여",
+    "category": "일자리",
+    "amount": "면접 정장 무료 대여",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "면접을 보는 경남 청년에게 정장을 무료로 빌려줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "졸업했거나 졸업 예정이어야 할 수 있어요",
+        "no": "미취업 청년이 대상이에요",
+        "unknown": [
+          "student",
+          "part",
+          "home"
+        ],
+        "askBy": {
+          "part": "단기 근로자도 되는지 공고를 확인해 주세요",
+          "home": "취업을 준비 중이면 신청할 수 있어요"
+        }
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://youth.gyeongnam.go.kr/youth/index.es?sid=a1",
+    "sourceLabel": "경남 청년플랫폼 가기",
+    "region": "gyeongnam"
+  },
+  {
+    "id": "jj-rent",
+    "name": "제주 희망충전 월세",
+    "category": "주거",
+    "amount": "월 최대 20만 원 · 12개월",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "국가 월세 지원을 받기 어려운 35~39세 세대주에게 지원해요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 35,
+        "max": 39,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "rent"
+        ],
+        "ok": "월세로 살아요",
+        "no": "월세로 사는 무주택 청년이 대상이에요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/650000001119",
+    "sourceLabel": "정부24에서 신청하기",
+    "region": "jeju"
+  },
+  {
+    "id": "jj-broker",
+    "name": "제주 중개수수료 지원",
+    "category": "주거",
+    "amount": "최대 30만 원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "집을 구할 때 낸 중개수수료를 돌려줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 19,
+        "max": 39,
+        "mil": 0,
+        "soft": true,
+        "limit": 45
+      },
+      {
+        "type": "choice",
+        "key": "home",
+        "label": "사는 집",
+        "pass": [
+          "rent",
+          "jeonse"
+        ],
+        "ok": "빌린 집에 살아요",
+        "no": "집을 빌린 무주택자가 대상이에요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "steps": [
+      "2027년 공고 확인",
+      "주민등록등본 준비"
+    ],
+    "source": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/650000001138",
+    "sourceLabel": "신청 방법 보기",
+    "region": "jeju",
+    "hidden": true
+  },
+  {
+    "id": "basic-pension",
+    "name": "기초연금",
+    "category": "금융",
+    "amount": "월 최대 34만 9,700원",
+    "timing": "65세 생일 한 달 전부터 신청",
+    "phase": "now",
+    "about": "65세 이상 가운데 소득과 재산이 기준보다 적으면 매달 받아요. 신청해야 받을 수 있어요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 65,
+        "max": 200,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "소득·재산",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "소득인정액이 혼자면 월 247만 원, 부부면 395만 2,000원 이하인지 확인해 주세요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 기준과 금액은 최종 안내를 확인해 주세요. 공무원·군인·사학연금을 받으면 빠질 수 있어요. 예전에 떨어졌어도 기준이 바뀌면 다시 신청할 수 있어요.",
+    "steps": [
+      "복지로에서 모의계산",
+      "신분증과 통장 사본 준비",
+      "주민센터나 국민연금공단에 신청"
+    ],
+    "source": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13520000048",
+    "sourceLabel": "정부24에서 신청하기",
+    "hidden": true
+  },
+  {
+    "id": "senior-job",
+    "name": "노인일자리",
+    "category": "일자리",
+    "amount": "월 29만 원부터",
+    "timing": "지역별 추가 모집 확인",
+    "phase": "soon",
+    "about": "공공시설 봉사나 돌봄 같은 일을 하고 활동비를 받아요. 60세부터 할 수 있는 일도 있어요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 60,
+        "max": 200,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "신청 유형",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "공익활동은 기초연금을 받는 65세 이상, 공동체사업단은 60세 이상이에요"
+      }
+    ],
+    "more": "2027년 집중 모집은 12월 24일에 끝났어요. 지역마다 추가로 뽑거나 대기자를 받을 수 있으니 1544-3388에 물어보세요. 역량활용 일자리는 활동비가 더 높아요.",
+    "steps": [
+      "1544-3388에 추가 모집 문의",
+      "주민센터나 시니어클럽 방문"
+    ],
+    "source": "https://www.seniorro.or.kr/",
+    "sourceLabel": "일자리 찾고 신청하기"
+  },
+  {
+    "id": "implant",
+    "name": "임플란트·틀니 건강보험",
+    "category": "건강",
+    "amount": "치료비의 30%만 부담",
+    "timing": "상시",
+    "phase": "now",
+    "about": "65세부터 임플란트는 평생 2개, 틀니는 7년에 한 번 건강보험이 적용돼요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 65,
+        "max": 200,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "치아 상태",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "치과에서 건강보험이 되는지 먼저 확인해 주세요"
+      }
+    ],
+    "more": "치료를 시작하기 전에 치과에서 공단에 등록해야 해요. 치아가 하나도 없는 사람까지 넓어질 예정이라 시행 날짜를 확인해 주세요.",
+    "steps": [
+      "치과에서 대상 확인",
+      "치료 전 공단 등록 요청"
+    ],
+    "source": "https://www.nhis.or.kr/nhis/policy/wbhada13600m01.do",
+    "sourceLabel": "적용 조건 보기",
+    "hidden": true
+  },
+  {
+    "id": "vaccine",
+    "name": "어르신 무료 예방접종",
+    "category": "건강",
+    "amount": "독감·폐렴구균 무료",
+    "timing": "독감은 가을~봄 접종",
+    "phase": "now",
+    "about": "65세부터 독감 백신은 해마다, 폐렴구균 백신은 한 번 무료로 맞아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 65,
+        "max": 200,
+        "mil": 0
+      }
+    ],
+    "more": "병원마다 백신이 떨어질 수 있으니 전화해 보고 가세요.",
+    "steps": [
+      "가까운 지정 병원 찾기",
+      "신분증 챙기기"
+    ],
+    "source": "https://nip.kdca.go.kr/irhp/index.jsp",
+    "sourceLabel": "맞을 수 있는 병원 찾기"
+  },
+  {
+    "id": "mid-career",
+    "name": "중장년 경력지원제",
+    "category": "일자리",
+    "amount": "4주 최대 150만 원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "자격증이나 훈련을 마친 중장년이 회사에서 일을 경험하며 수당을 받아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 50,
+        "max": 65,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "seeker",
+          "fired"
+        ],
+        "unknown": [
+          "home",
+          "retired"
+        ],
+        "ok": "일자리를 찾고 있어요",
+        "ask": "다시 일할 계획이 있으면 신청할 수 있어요",
+        "no": "지금 일하지 않는 사람이 대상이에요"
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "자격·훈련",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "자격증을 땄거나 직업훈련을 마쳐야 해요"
+      }
+    ],
+    "more": "2026년 기준이에요. 4~12주 동안 참여하고, 참여 시간이 적으면 수당도 줄어요.",
+    "steps": [
+      "고용24에서 모집 확인",
+      "자격증·훈련 수료증 준비"
+    ],
+    "source": "https://www.work24.go.kr/wk/m/m/0200/retrieveMasBusiIntro.do",
+    "sourceLabel": "고용24에서 신청하기",
+    "hidden": true
+  },
+  {
+    "id": "mid-stay",
+    "name": "일손부족일자리 동행 인센티브",
+    "category": "일자리",
+    "amount": "1년간 최대 360만 원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "훈련을 마치고 제조업이나 운수·창고업에 취업해 오래 다니면 받아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 50,
+        "max": 64,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "seeker",
+          "fired",
+          "home",
+          "retired",
+          "sme"
+        ],
+        "ask": "훈련 뒤 대상 기업에 취업해 6개월 넘게 다녀야 해요",
+        "no": "훈련 뒤 새로 취업한 사람이 대상이에요"
+      }
+    ],
+    "more": "2026년 기준이고 시범사업이라 일찍 끝날 수 있어요. 6개월과 12개월을 채우면 180만 원씩 받아요.",
+    "steps": [
+      "인정되는 훈련인지 확인",
+      "근로계약서 보관",
+      "6개월 뒤 고용센터에 신청"
+    ],
+    "source": "https://moel.go.kr/policy/policydata/view.do?bbs_seq=20260600377",
+    "sourceLabel": "신청서와 안내 보기",
+    "hidden": true
+  },
+  {
+    "id": "tax-senior",
+    "name": "60세 이상 중소기업 소득세 감면",
+    "category": "세금",
+    "amount": "소득세 70% · 연 최대 200만 원",
+    "timing": "회사에 신청",
+    "phase": "now",
+    "about": "60세가 넘어 중소기업에 취업하면 3년 동안 소득세를 깎아줘요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 60,
+        "max": 200,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [
+          "sme"
+        ],
+        "unknown": [
+          "seeker",
+          "fired",
+          "home",
+          "retired",
+          "part"
+        ],
+        "ok": "중소기업에 다녀요",
+        "ask": "중소기업에 취업하면 신청해요",
+        "no": "중소기업 직원이 대상이에요"
+      },
+      {
+        "type": "choice",
+        "key": "area",
+        "label": "입사 시점",
+        "pass": [],
+        "unknown": [
+          "metro",
+          "local"
+        ],
+        "ask": "60세가 된 뒤 입사했는지, 2027년에도 이어지는지 확인해 주세요"
+      }
+    ],
+    "more": "일부 업종은 빠져요. 출산이나 육아로 일을 그만뒀던 사람도 비슷한 감면을 받을 수 있으니 회사나 국세청 126에 물어보세요.",
+    "steps": [
+      "회사에 감면 대상인지 물어보기",
+      "감면신청서 제출"
+    ],
+    "source": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239023",
+    "sourceLabel": "신청 방법 보기",
+    "hidden": true
+  },
+  {
+    "id": "unemployment",
+    "name": "실업급여 (구직급여)",
+    "category": "일자리",
+    "amount": "퇴직 전 임금의 60% · 최대 270일",
+    "timing": "퇴직하고 바로 신청",
+    "phase": "now",
+    "about": "회사 사정이나 계약 만료로 일을 그만뒀을 때 받아요. 퇴직하고 12개월이 지나면 남은 금액을 못 받아요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "fired",
+          "seeker"
+        ],
+        "ask": "고용보험에 180일 이상 가입했고 스스로 그만둔 게 아니어야 해요",
+        "no": "일을 그만두고 구직 중인 사람이 대상이에요"
+      }
+    ],
+    "more": "하루에 받는 금액은 상한과 하한이 있어요. 받는 기간은 나이와 가입 기간에 따라 120일부터 270일까지예요. 65세가 넘어 새로 취업했다면 제외될 수 있어요.",
+    "steps": [
+      "회사에 이직확인서 요청",
+      "고용24에서 구직 등록",
+      "온라인 교육 듣기",
+      "고용센터 방문"
+    ],
+    "source": "https://www.work24.go.kr/ei/a/b/1200/openHPEIAB1200M01.do",
+    "sourceLabel": "수급자격 신청하기"
+  },
+  {
+    "id": "women-intern",
+    "name": "새일여성인턴",
+    "category": "일자리",
+    "amount": "근속장려금 60만 원",
+    "timing": "예산이 있을 때까지",
+    "phase": "now",
+    "about": "일을 쉬었던 여성이 인턴으로 일한 뒤 계속 다니면 장려금을 받아요. 직업교육과 상담도 무료예요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "home",
+          "seeker",
+          "fired"
+        ],
+        "ask": "센터에 구직 등록한 여성이 대상이에요",
+        "no": "지금 일하지 않는 여성이 대상이에요"
+      }
+    ],
+    "more": "인턴 3개월을 마치고 정규직이나 상용직으로 6개월 더 다녀야 해요. 2027년 금액은 센터에서 확인해 주세요.",
+    "steps": [
+      "가까운 센터 찾기",
+      "구직 등록과 상담"
+    ],
+    "source": "https://saeil.mogef.go.kr/hom/HOM_Main.do",
+    "sourceLabel": "여성경력온센터 가기",
+    "hidden": true
+  },
+  {
+    "id": "parental-leave",
+    "name": "육아휴직급여",
+    "category": "결혼·육아",
+    "amount": "월 최대 250만 원",
+    "timing": "휴직 1개월 뒤부터 신청",
+    "phase": "now",
+    "about": "첫 3개월은 월 최대 250만 원, 4~6개월은 200만 원, 그 뒤로는 160만 원까지 받아요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "leave"
+        ],
+        "ask": "고용보험에 180일 이상 가입했는지 확인해 주세요",
+        "no": "육아휴직 중이면 받아요"
+      }
+    ],
+    "more": "휴직이 끝나고 12개월 안에 신청해야 해요. 부모가 함께 쓰면 더 받을 수 있어요. 공무원은 따로 정해진 수당을 받아요.",
+    "steps": [
+      "회사에 육아휴직 확인서 요청",
+      "고용24에서 신청"
+    ],
+    "source": "https://www.work24.go.kr/ei/b/b/1100/openHPEIBB1100M01.do",
+    "sourceLabel": "육아휴직급여 신청하기"
+  },
+  {
+    "id": "biz-voucher",
+    "name": "소상공인 경영안정 바우처",
+    "category": "생활",
+    "amount": "공과금 등 25만 원",
+    "timing": "12월 31일 18시까지",
+    "phase": "now",
+    "about": "매출이 적은 가게의 전기·가스·보험료 같은 고정비를 지원해요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "self"
+        ],
+        "ask": "연 매출 기준에 맞고 지금 영업 중이어야 해요",
+        "no": "소상공인이 대상이에요"
+      }
+    ],
+    "more": "2026년 지원의 마지막 신청이에요. 매출 기준과 쓸 수 있는 곳은 공고에서 확인해 주세요.",
+    "steps": [
+      "소상공인24에서 대상 확인",
+      "바로 신청"
+    ],
+    "source": "https://www.sbiz24.kr/landing/",
+    "sourceLabel": "바우처 신청하러 가기",
+    "deadline": "2026-12-31T18:00:00+09:00",
+    "hidden": true
+  },
+  {
+    "id": "biz-insurance",
+    "name": "자영업자 고용보험료 지원",
+    "category": "생활",
+    "amount": "낸 보험료의 50~80%",
+    "timing": "예산이 있을 때까지",
+    "phase": "now",
+    "about": "고용보험에 가입한 사장님에게 보험료를 돌려줘요. 가입해 두면 폐업했을 때 실업급여도 받을 수 있어요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "self"
+        ],
+        "ask": "자영업자 고용보험에 가입해야 해요",
+        "no": "소상공인이 대상이에요"
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년 금액은 새 공고에서 확인해 주세요.",
+    "steps": [
+      "근로복지공단에서 고용보험 가입",
+      "소상공인24에서 지원 신청"
+    ],
+    "source": "https://www.sbiz24.kr/landing/",
+    "sourceLabel": "소상공인24 가기",
+    "hidden": true
+  },
+  {
+    "id": "biz-close",
+    "name": "폐업 점포철거비 지원",
+    "category": "생활",
+    "amount": "최대 600만 원",
+    "timing": "2027년 공고 확인",
+    "phase": "soon",
+    "about": "가게를 정리할 때 철거비를 지원해요. 상담과 재취업 교육도 받을 수 있어요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "self",
+          "fired"
+        ],
+        "ask": "빌린 가게를 폐업했거나 폐업할 예정이어야 해요",
+        "no": "폐업하는 소상공인이 대상이에요"
+      }
+    ],
+    "more": "2026년 기준이에요. 3.3㎡에 20만 원 안에서 지원해요.",
+    "steps": [
+      "폐업 전에 상담 신청",
+      "임대차계약서 준비",
+      "철거 견적서와 사진 준비"
+    ],
+    "source": "https://www.sbiz24.kr/landing/",
+    "sourceLabel": "소상공인24 가기",
+    "hidden": true
+  },
+  {
+    "id": "durunuri",
+    "name": "두루누리 사회보험료 지원",
+    "category": "생활",
+    "amount": "국민연금·고용보험료 80% (2027년 60%)",
+    "timing": "회사가 상시 신청",
+    "phase": "now",
+    "about": "작은 회사에 다니면 월급에서 빠지는 보험료를 줄여줘요. 회사가 신청해야 해요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "sme",
+          "part",
+          "free"
+        ],
+        "ask": "직원 10명 미만, 월급 270만 원 미만, 최근 1년 가입 이력이 없어야 해요",
+        "no": "작은 회사 직원이 대상이에요",
+        "askBy": {
+          "free": "노무제공자나 예술인이면 고용보험료를 지원받을 수 있어요"
+        }
+      }
+    ],
+    "more": "2026년 기준이에요. 2027년에는 지원율이 80%에서 60%로 줄어들 예정이에요. 최대 36개월까지 받을 수 있어요.",
+    "steps": [
+      "회사에 신청했는지 물어보기",
+      "근로복지공단 1588-0075에 문의"
+    ],
+    "source": "https://www.4insure.or.kr/pbiz/main/main.do",
+    "sourceLabel": "4대보험 사이트 가기",
+    "hidden": true
+  },
+  {
+    "id": "pension-help",
+    "name": "저소득 국민연금 보험료 지원",
+    "category": "생활",
+    "amount": "국민연금 보험료 일부",
+    "timing": "상시 신청",
+    "phase": "now",
+    "about": "회사를 다니지 않고 국민연금을 직접 내는 사람의 보험료를 줄여줘요. 2027년에는 월 소득 100만 원 미만까지 넓어질 예정이에요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 59,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "free",
+          "self",
+          "part",
+          "fired",
+          "seeker"
+        ],
+        "ask": "국민연금 지역가입자이고 월 소득이 100만 원 미만이어야 해요",
+        "no": "국민연금 지역가입자가 대상이에요"
+      }
+    ],
+    "more": "재산과 다른 소득도 함께 봐요. 자세한 금액은 국민연금공단 1355에서 확인해 주세요.",
+    "steps": [
+      "1355에 대상인지 문의",
+      "보험료 지원 신청"
+    ],
+    "source": "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000006",
+    "sourceLabel": "국민연금에서 신청하기",
+    "hidden": true
+  },
+  {
+    "id": "farm-pay",
+    "name": "소농직불금",
+    "category": "생활",
+    "amount": "농가당 연 130만 원",
+    "timing": "3~5월 신청 예상",
+    "phase": "soon",
+    "about": "작은 농사를 짓는 농가가 면적과 상관없이 받아요. 조건이 안 맞으면 면적에 따라 받아요.",
+    "rules": [
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "farm"
+        ],
+        "ask": "농지 0.5ha 이하, 농촌 거주와 농사 3년 이상인지 확인해 주세요",
+        "no": "농사를 짓는 사람이 대상이에요"
+      }
+    ],
+    "more": "2026년에는 5월 말까지 받았어요. 해마다 새로 신청해야 하고, 어업은 다른 직불금을 확인해 주세요.",
+    "steps": [
+      "농업경영체 등록 확인",
+      "읍·면·동 주민센터에 신청"
+    ],
+    "source": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/154300000409",
+    "sourceLabel": "조건과 신청 방법 보기"
+  },
+  {
+    "id": "farm-pension",
+    "name": "농어업인 국민연금 지원",
+    "category": "생활",
+    "amount": "국민연금 보험료의 50%",
+    "timing": "상시 신청",
+    "phase": "now",
+    "about": "국민연금을 직접 내는 농어업인의 보험료 절반을 지원해요. 월 한도가 있어요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 59,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "farm"
+        ],
+        "ask": "국민연금 지역가입자인지 확인해 주세요",
+        "no": "농어업인이 대상이에요"
+      }
+    ],
+    "more": "재산과 소득이 많으면 빠져요.",
+    "steps": [
+      "농어업인 확인 서류 준비",
+      "국민연금공단 1355에 신청"
+    ],
+    "source": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/SD0000002522",
+    "sourceLabel": "조건과 신청 방법 보기",
+    "hidden": true
+  },
+  {
+    "id": "soldier-savings",
+    "name": "장병내일준비적금",
+    "category": "금융",
+    "amount": "낸 돈만큼 한 번 더",
+    "timing": "복무 중 상시 가입",
+    "phase": "now",
+    "about": "한 달에 최대 55만 원을 넣으면 전역할 때 낸 돈의 100%를 더 받아요.",
+    "rules": [
+      {
+        "type": "age",
+        "min": 18,
+        "max": 38,
+        "mil": 0
+      },
+      {
+        "type": "choice",
+        "key": "job",
+        "label": "하는 일",
+        "pass": [],
+        "unknown": [
+          "soldier"
+        ],
+        "ask": "병사나 사회복무요원이고 1개월 넘게 남아야 해요",
+        "no": "군 복무 중인 병사가 대상이에요"
+      }
+    ],
+    "more": "은행 한 곳에 월 30만 원까지라 55만 원을 채우려면 두 곳에 나눠 가입해요. 중간에 깨면 지원금을 못 받을 수 있어요.",
+    "steps": [
+      "부대에서 가입자격 확인서 받기",
+      "은행 두 곳 금리 비교",
+      "적금 가입"
+    ],
+    "source": "https://www.mnd.go.kr",
+    "sourceLabel": "국방부 가기"
+  }
+]
