@@ -19,7 +19,7 @@ const TABS: { id: Tab; label: string; title: string; icon: string }[] = [
   { id: 'plan', label: '챙기기', title: '신청할 것 챙기기', icon: 'M6 3h8l4 4v14H6zM9 13l2 2 4-4' },
 ];
 
-const SCHOLARSHIP_APP = 'intoss://janghakkit';
+const LINKED_TABS: Tab[] = ['all', 'hidden'];
 const YOUTH_CENTER = 'https://www.youthcenter.go.kr';
 
 interface Evaluated {
@@ -45,7 +45,9 @@ export default function App() {
   useEffect(() => {
     void load().then((value) => {
       setSaved(value);
-      if (isComplete(value.profile)) setTab('result');
+      const linked = LINKED_TABS.find((id) => id === new URLSearchParams(window.location.search).get('tab'));
+      if (linked) setTab(linked);
+      else if (isComplete(value.profile)) setTab('result');
       else setFlow('ask');
       setReady(true);
     });
@@ -164,7 +166,6 @@ interface ListProps {
 
 function Results({ programs, saved, setSaved, go, arrived }: ListProps & { go: (tab: Tab) => void; arrived: boolean }) {
   const [showFailed, setShowFailed] = useState(false);
-  const [notOpened, setNotOpened] = useState(false);
   const [openId, setOpenId] = useState('');
   const [category, setCategory] = useState('전체');
   const { profile } = saved;
@@ -252,14 +253,6 @@ function Results({ programs, saved, setSaved, go, arrived }: ListProps & { go: (
         <span className="summary">안 쓴 카드 포인트, 잊은 계좌, 못 받은 환급금을 확인해요.</span>
         <span className="more">숨은 돈 찾기</span>
       </button>
-      {profile.job === 'student' && (
-        <button type="button" className="card empty-pick" onClick={() => void openLink(SCHOLARSHIP_APP).then((opened) => setNotOpened(!opened))}>
-          <strong>대학생이면 장학금도 챙기세요</strong>
-          <span className="summary">장학킥에서 국가장학금과 대외활동을 찾아드려요.</span>
-          <span className="more">장학킥 열기</span>
-          {notOpened && <span className="summary" role="status">장학킥을 열지 못했어요. 토스 앱에서 다시 눌러주세요.</span>}
-        </button>
-      )}
     </section>
   );
 }
