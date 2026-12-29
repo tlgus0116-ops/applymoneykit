@@ -257,7 +257,7 @@ function Results({ programs, saved, setSaved, go, arrived }: ListProps & { go: (
           <strong>대학생이면 장학금도 챙기세요</strong>
           <span className="summary">장학킥에서 국가장학금과 대외활동을 찾아드려요.</span>
           <span className="more">장학킥 열기</span>
-          {notOpened && <span className="summary" role="status">토스 앱에서 누르면 장학킥으로 바로 넘어가요.</span>}
+          {notOpened && <span className="summary" role="status">장학킥을 열지 못했어요. 토스 앱에서 다시 눌러주세요.</span>}
         </button>
       )}
     </section>
