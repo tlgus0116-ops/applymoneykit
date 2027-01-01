@@ -15,7 +15,7 @@ npm run build
 
 ## 내용 고치기
 
-- 지원금 조건과 금액: `data/programs.json`
+- 지원금 조건과 금액: `data/programs.json` (신청 링크는 기사·블로그 금지, 공식 신청 페이지만. 새 공식 사이트는 `src/match.test.ts`의 `OFFICIAL_HOSTS`에 추가)
 - 숨은 돈 조회처: `data/hidden.json`
 - 지역 정책: `public-data/policies.json` (자동 생성)
 

@@ -108,3 +108,23 @@ test('50대 이상', () => {
       assert.ok(count >= 5, `${age} ${job} ${count}`);
     }
 });
+
+const OFFICIAL_HOSTS = [
+  'apply.jobaba.net',
+  'gbwork.kr',
+  'korea-pass.kr',
+  'ttd.ezwel.com',
+  'www.daejeonyouthportal.kr',
+  'www.jobaram.com',
+  'www.sbiz24.kr',
+  'www.youthspace5959.com',
+  'youthdidimdol.kr',
+];
+
+test('신청 링크는 공식 사이트만 쓴다', () => {
+  for (const p of programs) {
+    const { hostname } = new URL(p.source);
+    assert.ok(/\.(go|or|gov)\.kr$/.test(hostname) || OFFICIAL_HOSTS.includes(hostname), `${p.id} ${hostname}`);
+    assert.doesNotMatch(p.source, /articleView|\/article\/|\/news\/|idxno=|selecSystInfo/, p.id);
+  }
+});

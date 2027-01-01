@@ -213,8 +213,8 @@
       "근로·소득 증빙 준비",
       "가구 소득인정액 모의계산"
     ],
-    "source": "https://hope.welfareinfo.or.kr/main/main.do",
-    "sourceLabel": "자산형성포털 가기"
+    "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000060&wlfareInfoReldBztpCd=01",
+    "sourceLabel": "복지로 신청 페이지 가기"
   },
   {
     "id": "rent",
@@ -1979,13 +1979,13 @@
         "ask": "청주에 살아야 해요"
       }
     ],
-    "more": "2026년 기준이에요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
+    "more": "2026년에는 2월 4일부터 예산이 떨어질 때까지 받았어요. 2027년 조건과 날짜는 새 공고에서 확인해 주세요.",
     "steps": [
       "2027년 공고 확인",
       "주민등록등본 준비"
     ],
-    "source": "https://www.youthcenter.go.kr",
-    "sourceLabel": "온통청년에서 찾기",
+    "source": "https://www.youthspace5959.com/pssrp/list.do?key=1907297637375",
+    "sourceLabel": "모집 공고 보기",
     "region": "chungbuk"
   },
   {
@@ -2724,8 +2724,8 @@
       "근로복지공단에서 고용보험 가입",
       "소상공인24에서 지원 신청"
     ],
-    "source": "https://www.sbiz24.kr/landing/",
-    "sourceLabel": "소상공인24 가기",
+    "source": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B55307700040",
+    "sourceLabel": "정부24에서 신청 방법 보기",
     "hidden": true
   },
   {
@@ -2791,8 +2791,8 @@
       "회사에 신청했는지 물어보기",
       "근로복지공단 1588-0075에 문의"
     ],
-    "source": "https://www.4insure.or.kr/pbiz/main/main.do",
-    "sourceLabel": "4대보험 사이트 가기",
+    "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000095&wlfareInfoReldBztpCd=01",
+    "sourceLabel": "신청 방법 보기",
     "hidden": true
   },
   {
@@ -2933,7 +2933,7 @@
       "은행 두 곳 금리 비교",
       "적금 가입"
     ],
-    "source": "https://www.mnd.go.kr",
-    "sourceLabel": "국방부 가기"
+    "source": "https://www.narasarang.or.kr/",
+    "sourceLabel": "나라사랑포털에서 신청하기"
   }
 ]
