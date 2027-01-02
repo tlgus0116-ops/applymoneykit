@@ -2,6 +2,7 @@ import { Button, Checkbox, TextField } from '@toss/tds-mobile';
 import { useCallback, useEffect, useState } from 'react';
 import { deadlineLabel } from './date';
 import { BANDS, EMPTY_PROFILE, byDeadline, evaluate, forBand, forRegion, isAgeBased, isClosed, isComplete, type Result, type State } from './match';
+import PartnerCard from './partner';
 import { REGIONS, inRegion, regionName } from './region';
 import { useHidden, usePolicies, usePrograms } from './remote';
 import { EMPTY_SAVED, load, openLink, save, toggle, togglePicked, type Saved, type SetSaved } from './storage';
@@ -251,6 +252,7 @@ function Results({ programs, saved, setSaved, go, arrived }: ListProps & { go: (
         <span className="summary">안 쓴 카드 포인트, 잊은 계좌, 못 받은 환급금을 확인해요.</span>
         <span className="more">숨은 돈 찾기</span>
       </button>
+      {(profile.band === '20' || profile.job === 'student') && <PartnerCard />}
     </section>
   );
 }
