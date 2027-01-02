@@ -1,7 +1,7 @@
 import { Button, Checkbox, TextField } from '@toss/tds-mobile';
 import { useCallback, useEffect, useState } from 'react';
 import { deadlineLabel } from './date';
-import { BANDS, EMPTY_PROFILE, evaluate, forBand, forRegion, isAgeBased, isComplete, type Result, type State } from './match';
+import { BANDS, EMPTY_PROFILE, byDeadline, evaluate, forBand, forRegion, isAgeBased, isClosed, isComplete, type Result, type State } from './match';
 import { REGIONS, inRegion, regionName } from './region';
 import { useHidden, usePolicies, usePrograms } from './remote';
 import { EMPTY_SAVED, load, openLink, save, toggle, togglePicked, type Saved, type SetSaved } from './storage';
@@ -145,18 +145,16 @@ export default function App() {
 }
 
 const GROUPS: { id: string; title: string; has: (x: Evaluated) => boolean }[] = [
-  { id: 'now', title: '지금 신청할 수 있는 공고', has: (x) => x.result.state !== 'fail' && x.program.phase === 'now' },
-  { id: 'soon', title: '곧 열리는 공고', has: (x) => x.result.state !== 'fail' && x.program.phase === 'soon' },
+  { id: 'now', title: '지금 신청할 수 있는 공고', has: (x) => x.result.state !== 'fail' && !isClosed(x.program) && x.program.phase === 'now' },
+  { id: 'soon', title: '곧 열리는 공고', has: (x) => x.result.state !== 'fail' && !isClosed(x.program) && x.program.phase === 'soon' },
+  { id: 'closed', title: '마감된 공고', has: (x) => x.result.state !== 'fail' && isClosed(x.program) },
   { id: 'fail', title: '지금은 대상이 아니에요', has: (x) => x.result.state === 'fail' },
 ];
 
 const ORDER: Record<State, number> = { pass: 0, unknown: 1, fail: 2 };
 
 const byChance = (a: Evaluated, b: Evaluated) =>
-  ORDER[a.result.state] - ORDER[b.result.state] ||
-  Date.parse(a.program.deadline ?? '2099-12-31') - Date.parse(b.program.deadline ?? '2099-12-31');
-
-const isOver = (p: Program) => p.deadline !== undefined && Date.now() > Date.parse(p.deadline);
+  byDeadline(a.program, b.program) || ORDER[a.result.state] - ORDER[b.result.state];
 
 interface ListProps {
   programs: Program[];
@@ -183,12 +181,12 @@ function Results({ programs, saved, setSaved, go, arrived }: ListProps & { go: (
   }
 
   const list: Evaluated[] = programs
-    .filter((p) => !isOver(p) && forRegion(p, profile.region))
+    .filter((p) => forRegion(p, profile.region))
     .map((program) => ({ program, result: evaluate(program, profile) }));
-  const found = list.filter((x) => x.result.state !== 'fail').length;
+  const found = list.filter((x) => x.result.state !== 'fail' && !isClosed(x.program)).length;
   const now = list.filter(GROUPS[0].has).length;
   const urgent = list
-    .filter((x) => x.result.state !== 'fail' && x.program.deadline)
+    .filter((x) => x.result.state !== 'fail' && !isClosed(x.program) && x.program.deadline)
     .sort((a, b) => Date.parse(a.program.deadline!) - Date.parse(b.program.deadline!))[0];
 
   const shown = list.filter((x) => x.result.state !== 'fail').map((x) => x.program);
@@ -275,8 +273,9 @@ function All({ programs, saved, setSaved }: ListProps) {
   const word = query.trim().toLowerCase();
   const mine = isComplete(saved.profile) && band === saved.profile.band && region === saved.profile.region;
   const base = programs
-    .filter((p) => !isOver(p) && forBand(p, band) && forRegion(p, region) && (!onlyHidden || p.hidden))
-    .filter((p) => `${p.name} ${p.about} ${p.category}`.toLowerCase().includes(word));
+    .filter((p) => forBand(p, band) && forRegion(p, region) && (!onlyHidden || p.hidden))
+    .filter((p) => `${p.name} ${p.about} ${p.category}`.toLowerCase().includes(word))
+    .sort((a, b) => byDeadline(a, b));
   const items = base.filter((p) => inCategory(p, category));
   const groups = [
     { title: region ? `${regionName(region)}에서만 받아요` : '', items: items.filter((p) => p.region) },
@@ -430,7 +429,7 @@ function Hidden({ saved, setSaved }: { saved: Saved; setSaved: SetSaved }) {
 }
 
 function Plan({ programs, saved, setSaved, go }: ListProps & { go: (tab: Tab) => void }) {
-  const plans = programs.filter((p) => saved.picked.includes(p.id));
+  const plans = programs.filter((p) => saved.picked.includes(p.id)).sort((a, b) => byDeadline(a, b));
 
   if (plans.length === 0) {
     return (
@@ -453,8 +452,8 @@ function Plan({ programs, saved, setSaved, go }: ListProps & { go: (tab: Tab) =>
           <article key={plan.id} className="card">
             <div className="row">
               <h2>{plan.name}</h2>
-              <span className={`badge ${isOver(plan) ? 'closed' : plan.phase === 'now' ? 'pass' : 'dday'}`}>
-                {isOver(plan) ? '마감' : plan.phase === 'now' ? '지금 신청' : '모집 예정'}
+              <span className={`badge ${isClosed(plan) ? 'closed' : plan.phase === 'now' ? 'pass' : 'dday'}`}>
+                {isClosed(plan) ? '마감' : plan.phase === 'now' ? '지금 신청' : '모집 예정'}
               </span>
             </div>
             <div className="row">

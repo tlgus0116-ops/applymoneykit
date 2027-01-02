@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import data from '../data/programs.json';
-import { BANDS, EMPTY_PROFILE, evaluate, forBand, forRegion, isComplete } from './match';
+import { BANDS, EMPTY_PROFILE, byDeadline, evaluate, forBand, forRegion, isClosed, isComplete } from './match';
 import { REGIONS, inRegion } from './region';
 import type { Profile, Program } from './types';
 
@@ -127,4 +127,21 @@ test('신청 링크는 공식 사이트만 쓴다', () => {
     assert.ok(/\.(go|or|gov)\.kr$/.test(hostname) || OFFICIAL_HOSTS.includes(hostname), `${p.id} ${hostname}`);
     assert.doesNotMatch(p.source, /articleView|\/article\/|\/news\/|idxno=|selecSystInfo/, p.id);
   }
+});
+
+test('마감 표시와 마감 빠른 순서', () => {
+  const now = Date.parse('2027-01-02T12:00:00+09:00');
+  const make = (id: string, patch: Partial<Program>) => ({ ...programs[0], deadline: undefined, closed: undefined, phase: 'now', ...patch, id }) as Program;
+  const list = [
+    make('closed', { phase: 'soon', closed: true }),
+    make('soon', { phase: 'soon', deadline: '2027-01-03T23:59:59+09:00' }),
+    make('always', {}),
+    make('over', { deadline: '2027-01-01T23:59:59+09:00' }),
+    make('late', { deadline: '2027-02-01T23:59:59+09:00' }),
+    make('early', { deadline: '2027-01-08T23:59:59+09:00' }),
+  ];
+  const ids = list.sort((a, b) => byDeadline(a, b, now)).map((p) => p.id);
+  assert.deepEqual(ids, ['early', 'late', 'always', 'soon', 'over', 'closed']);
+  assert.equal(isClosed(make('x', { deadline: '2027-01-02T23:59:59+09:00' }), now), false);
+  for (const p of programs) if (p.closed) assert.ok(p.phase === 'soon' && p.timing.includes('마감') && !p.sourceLabel.includes('신청'), p.id);
 });

@@ -47,6 +47,7 @@ export interface Program {
   timing: string;
   phase: 'now' | 'soon';
   deadline?: string;
+  closed?: boolean;
   about: string;
   rules: Rule[];
   more: string;

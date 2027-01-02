@@ -108,3 +108,12 @@ export function forBand(program: Program, band: string): boolean {
 export const isAgeBased = (program: Program): boolean => program.rules.some((r) => r.type === 'age' && (r.max < 70 || r.min >= 50));
 
 export const forRegion = (program: Program, region: string): boolean => !program.region || program.region === region;
+
+export const isClosed = (p: Program, now: number = Date.now()): boolean =>
+  p.closed === true || (p.deadline !== undefined && now > Date.parse(p.deadline));
+
+const turn = (p: Program, now: number): number => (isClosed(p, now) ? 2 : p.phase === 'now' ? 0 : 1);
+const endOf = (p: Program): number => Date.parse((p.phase === 'now' && p.deadline) || '2099-12-31');
+
+export const byDeadline = (a: Program, b: Program, now: number = Date.now()): number =>
+  turn(a, now) - turn(b, now) || endOf(a) - endOf(b);

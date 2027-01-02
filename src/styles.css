@@ -29,7 +29,7 @@ section { display: flex; flex-direction: column; gap: 12px; }
 .badge.unknown { background: #fff4d6; color: #9a6100; }
 .badge.fail { background: #f2f4f6; color: #6b7684; }
 .badge.dday { background: #e8f3ff; color: #1b64da; }
-.badge.closed { background: #f2f4f6; color: #8b95a1; }
+.badge.closed { background: #ffeeee; color: #d22030; }
 .amount { margin: 0; font-size: 22px; font-weight: 800; color: #1b64da; letter-spacing: -0.02em; }
 .toggle { display: flex; justify-content: space-between; align-items: center; border: 0; background: none; padding: 4px 0; font: inherit; color: inherit; }
 .toggle .more, .toggle > span:last-child { color: #3182f6; font-size: 14px; }

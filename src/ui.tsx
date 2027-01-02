@@ -1,7 +1,7 @@
 import { Button } from '@toss/tds-mobile';
 import type { ReactNode } from 'react';
 import { deadlineLabel } from './date';
-import { matches, type Result, type State } from './match';
+import { isClosed, matches, type Result, type State } from './match';
 import { regionName } from './region';
 import { openLink } from './storage';
 import type { Profile, Program } from './types';
@@ -52,7 +52,7 @@ export function ProgramItem(props: {
         <button type="button" className="result" aria-expanded={open} onClick={props.onOpen}>
           <span className="row">
             <strong>{program.name}</strong>
-            {result && <span className={`badge ${result.state}`}>{STATE_LABEL[result.state]}</span>}
+            {isClosed(program) ? <span className="badge closed">마감</span> : result && <span className={`badge ${result.state}`}>{STATE_LABEL[result.state]}</span>}
           </span>
           <span className="row">
             <span className="pay">
