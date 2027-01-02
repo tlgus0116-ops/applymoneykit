@@ -548,8 +548,8 @@
       "근로계약서 보관",
       "6개월 근속 뒤 신청 확인"
     ],
-    "source": "https://www.work24.go.kr/wk/k/h/1200/retrieveYngJumpIndivSptfndIntro.do",
-    "sourceLabel": "고용24 신청 페이지 가기"
+    "source": "https://www.work24.go.kr/wk/k/h/1100/retrieveYngJumpIndivSptfndPayStatus.do",
+    "sourceLabel": "고용24 로그인하고 신청하기"
   },
   {
     "id": "learning-card",
@@ -603,8 +603,8 @@
       "고용24에서 카드 신청",
       "듣고 싶은 과정 고르기"
     ],
-    "source": "https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do",
-    "sourceLabel": "고용24에서 신청하기"
+    "source": "https://www.work24.go.kr/hr/h/a/1100/selectIssueRequest.do",
+    "sourceLabel": "고용24 로그인하고 신청하기"
   },
   {
     "id": "tax-sme",
@@ -947,13 +947,13 @@
         "no": "3,500만 원 이하가 대상이에요"
       }
     ],
-    "more": "금리는 최대 연 4%로 알려졌고 보증료가 따로 붙어요. 아직 잠정 내용이에요.",
+    "more": "한 번에 500만 원, 1년에 750만 원까지 빌릴 수 있어요. 금리는 최대 연 4%로 잠정 발표됐고 보증료가 따로 붙어요. 출시 날짜는 아직 나오지 않았어요.",
     "steps": [
       "출시 공고 확인",
       "꼭 필요한 금액인지 따져보기"
     ],
-    "source": "https://www.fsc.go.kr",
-    "sourceLabel": "금융위원회 가기"
+    "source": "https://www.fsc.go.kr/po010101/88308",
+    "sourceLabel": "금융위원회 발표 보기"
   },
   {
     "id": "checkup",
@@ -1877,8 +1877,8 @@
       "2027년 공고 확인",
       "주민등록등본 준비"
     ],
-    "source": "https://www.jobaram.com/employ_service",
-    "sourceLabel": "잡아람 공고 보기",
+    "source": "https://www.jobaram.com/employ_service/view/id/177",
+    "sourceLabel": "2026년 모집 공고 보기",
     "region": "sejong"
   },
   {
