@@ -1211,7 +1211,7 @@
     "name": "서울 청년수당",
     "category": "일자리",
     "amount": "월 50만 원 · 최대 6개월",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "취업을 준비하는 서울 청년에게 활동비를 지원해요. 2026년에는 3월에 일주일만 받았어요.",
     "rules": [
@@ -1264,7 +1264,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://youth.seoul.go.kr/youthConts.do?key=2310100061&sc_bbsCtgrySn=2310200011&sc_pbancSeCd=012",
-    "sourceLabel": "청년수당 신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "seoul"
   },
   {
@@ -1309,7 +1309,7 @@
     "name": "인천 드림체크카드",
     "category": "일자리",
     "amount": "월 50만 원 · 최대 6개월",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "취업을 준비하는 인천 청년에게 활동비를 지원해요. 360명을 뽑을 계획이에요.",
     "rules": [
@@ -1349,7 +1349,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://youth.incheon.go.kr/job/dream.jsp",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "incheon"
   },
   {
@@ -1357,7 +1357,7 @@
     "name": "인천 청년월세",
     "category": "주거",
     "amount": "월 최대 20만 원 · 24회",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "부모님과 따로 사는 무주택 청년에게 월세를 지원해요.",
     "rules": [
@@ -1384,7 +1384,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://youth.incheon.go.kr/dwelling/monthly.jsp",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "incheon"
   },
   {
@@ -1392,7 +1392,7 @@
     "name": "인천 드림For청년통장",
     "category": "금융",
     "amount": "3년간 360만 원 지원",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "매달 10만 원을 3년 저축하면 인천시가 같은 금액을 더해줘요.",
     "rules": [
@@ -1432,7 +1432,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://youth.incheon.go.kr/financial/dreamfor.jsp",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "incheon"
   },
   {
@@ -1440,7 +1440,7 @@
     "name": "인천 시험 응시료",
     "category": "생활",
     "amount": "연 최대 10만 원",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "어학시험과 자격증 응시료를 1년에 한 번 지원해요.",
     "rules": [
@@ -1480,7 +1480,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://youth.incheon.go.kr/job/certificate.jsp",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "incheon",
     "hidden": true
   },
@@ -1489,7 +1489,7 @@
     "name": "부산 디딤돌카드+",
     "category": "일자리",
     "amount": "월 30만 원 · 최대 6개월",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "취업을 준비하는 부산 청년에게 활동비를 지원해요. 2026년에는 3월 9일부터 27일까지 받았어요.",
     "rules": [
@@ -1536,7 +1536,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://youthdidimdol.kr/",
-    "sourceLabel": "디딤돌카드 신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "busan"
   },
   {
@@ -1544,7 +1544,7 @@
     "name": "대구 청년사회진입활동지원",
     "category": "일자리",
     "amount": "수료하면 청년응원카드",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "1대1 상담과 프로그램을 마친 미취업 청년에게 응원카드를 줘요.",
     "rules": [
@@ -1584,7 +1584,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://youthdream.daegu.go.kr/support/introduce/02",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "daegu"
   },
   {
@@ -1592,7 +1592,7 @@
     "name": "광주 청년 13통장",
     "category": "금융",
     "amount": "10개월에 100만 원 지원",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "일하는 청년이 매달 10만 원씩 10개월을 모으면 100만 원을 더해줘요.",
     "rules": [
@@ -1632,7 +1632,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://youth.jeonnam-gwangju.go.kr/www/50?mapngColumn=policy_id&policyId=1032&url=%2Fwww%2Fpolicy%2FgjYgPolicyView",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "gwangju"
   },
   {
@@ -1677,7 +1677,7 @@
     "name": "대전 미래두배 청년통장",
     "category": "금융",
     "amount": "2년간 360만 원 지원",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "매달 15만 원을 2년 저축하면 대전시가 같은 금액을 더해줘요.",
     "rules": [
@@ -1732,7 +1732,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://www.daejeonyouthportal.kr/content/CT_000000000067/cntPage.do?commonMenuNo=36_281",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "daejeon"
   },
   {
@@ -1740,7 +1740,7 @@
     "name": "대전 청년월세",
     "category": "주거",
     "amount": "월 최대 20만 원 · 12개월",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "무주택 청년에게 1년 동안 월세를 지원해요.",
     "rules": [
@@ -1782,7 +1782,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://www.daejeonyouthportal.kr/content/CT_000000000061/cntPage.do?commonMenuNo=79_80&dpmSectionFst=2&dpmSectionScd=9",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "daejeon"
   },
   {
@@ -1838,7 +1838,7 @@
     "name": "세종 청년 구직활동비",
     "category": "일자리",
     "amount": "월 50만 원 · 최대 6개월",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "취업을 준비하는 세종 청년에게 활동비를 지원해요.",
     "rules": [
@@ -1886,7 +1886,7 @@
     "name": "강원 청년 취업준비 쿠폰",
     "category": "일자리",
     "amount": "월 50만 원 · 6개월",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "취업 준비에 쓰는 포인트를 줘요. 취업해서 3개월 다니면 50만 원을 더 줘요.",
     "rules": [
@@ -1926,7 +1926,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://job.gwd.go.kr/gwjob/support_policy/support_apply/appy_youth_extrapay/youth_info",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "gangwon"
   },
   {
@@ -1973,7 +1973,7 @@
     "name": "청주 청년 면접비",
     "category": "일자리",
     "amount": "면접비 지원",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "면접을 본 구직 청년에게 비용을 지원해요.",
     "rules": [
@@ -2032,7 +2032,7 @@
     "name": "충남 전세 이자 지원",
     "category": "주거",
     "amount": "낸 이자의 30~50%",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "주택도시기금 전세대출을 쓰는 무주택 청년에게 이자를 돌려줘요.",
     "rules": [
@@ -2074,7 +2074,7 @@
     "name": "전북청년 지역정착 지원",
     "category": "일자리",
     "amount": "월 30만 원 · 최대 12개월",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "중소기업, 농업, 어업, 임업에서 일하는 청년에게 줘요.",
     "rules": [
@@ -2111,7 +2111,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://ttd.ezwel.com/",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "jeonbuk"
   },
   {
@@ -2119,7 +2119,7 @@
     "name": "전북청년 함께 두배적금",
     "category": "금융",
     "amount": "낸 만큼 한 번 더 적립",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "2년 동안 저축하면 같은 금액을 더해줘요.",
     "rules": [
@@ -2159,7 +2159,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://double.jb2030.or.kr/",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "jeonbuk"
   },
   {
@@ -2167,7 +2167,7 @@
     "name": "경북 청년 행복카드",
     "category": "생활",
     "amount": "연 100만 원 포인트",
-    "timing": "2027년 공고 확인",
+    "timing": "지금은 마감 · 2027년 공고 확인",
     "phase": "soon",
     "about": "경북에서 일하는 청년에게 복지 포인트를 줘요.",
     "rules": [
@@ -2201,7 +2201,7 @@
       "주민등록등본 준비"
     ],
     "source": "https://gbwork.kr/business/view/115",
-    "sourceLabel": "신청 페이지 가기",
+    "sourceLabel": "안내 페이지 보기",
     "region": "gyeongbuk"
   },
   {

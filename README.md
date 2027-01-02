@@ -16,6 +16,7 @@ npm run build
 ## 내용 고치기
 
 - 지원금 조건과 금액: `data/programs.json` (신청 링크는 기사·블로그 금지, 공식 신청 페이지만. 새 공식 사이트는 `src/match.test.ts`의 `OFFICIAL_HOSTS`에 추가)
+- 접수가 끝난 지원금: 마감이 확인되면 `phase`는 `soon`, `timing`은 `지금은 마감 · 2027년 공고 확인`처럼 마감이 먼저 보이게 쓰고, `sourceLabel`에 "신청"을 쓰지 않아요. 접수가 다시 열리면 `now`와 신청 링크로 바꿔요.
 - 숨은 돈 조회처: `data/hidden.json`
 - 지역 정책: `public-data/policies.json` (자동 생성)
 
